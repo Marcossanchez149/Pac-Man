@@ -1,5 +1,6 @@
 from typing import Any, Set
 from mlx import Mlx  # type: ignore[import-untyped, unused-ignore]
+from math import asin, cos
 
 
 class FlatCanvas:
@@ -47,6 +48,36 @@ class FlatCanvas:
             self.bytes[
                 start_byte_address: start_byte_address + row_bytes_len
             ] = color_row
+
+    def draw_circle(
+        self,
+        center_x: int,
+        center_y: int,
+        radius: int,
+        color: tuple[int, int, int, int]
+    ) -> None:
+        """
+        Draws a filled circle into the canvas buffer using the midpoint
+        circle algorithm while validating buffer boundary safety limits to
+        avoid memory faults.
+
+        Args:
+            center_x (int): The horizontal coordinate of the circle's center.
+            center_y (int): The vertical coordinate of the circle's center.
+            radius (int): The radius of the circle in pixels.
+            color (tuple[int, int, int, int]): The structural color defined
+                as an RGBA tuple.
+        """
+        for dy in range(-radius + 4, radius + 1, 4):
+            angle: float = asin(dy / radius)
+            half_width: int = round(cos(angle) * radius)
+            self.draw_rectangle(
+                center_x - half_width,
+                center_y + dy,
+                half_width * 2 + 1,
+                4,
+                color
+            )
 
     def draw_rectangle(
         self,

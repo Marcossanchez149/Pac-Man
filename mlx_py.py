@@ -1,6 +1,6 @@
 from typing import Any, Set
 from mlx import Mlx  # type: ignore[import-untyped, unused-ignore]
-from math import asin, cos
+from math import cos, sin, radians, isqrt, floor, ceil
 
 
 class FlatCanvas:
@@ -69,8 +69,7 @@ class FlatCanvas:
                 as an RGBA tuple.
         """
         for dy in range(-radius + 4, radius + 1, 4):
-            angle: float = asin(dy / radius)
-            half_width: int = round(cos(angle) * radius)
+            half_width: int = isqrt(radius ** 2 - dy ** 2)
             self.draw_rectangle(
                 center_x - half_width,
                 center_y + dy,
@@ -78,6 +77,69 @@ class FlatCanvas:
                 4,
                 color
             )
+
+    @staticmethod
+    def __clip_range(
+        ey: float,
+        ex: float,
+        low: int,
+        high: int
+    ) -> tuple[int, int] | None:
+        num: float = 1e-9
+        if abs(ey) < num:
+            return (low, high) if ex >= -num else None
+        limit: float = ex / ey
+        if ey > 0:
+            high = min(high, floor(limit - num))
+        else:
+            low = max(low, ceil(limit - num))
+        return (low, high) if low <= high else None
+
+    def __fill_run(
+            self,
+            center_x: int,
+            y: int,
+            run: tuple[int, int] | None,
+            color: tuple[int, int, int, int]
+    ) -> None:
+        if run is not None:
+            self.draw_rectangle(
+                center_x + run[0], y, run[1] - run[0] + 1, 4, color
+            )
+
+    def draw_sect(
+            self,
+            center_x: int,
+            center_y: int,
+            radius: int,
+            start_deg: float,
+            end_deg: float,
+            color: tuple[int, int, int, int]
+    ) -> None:
+        if radius <= 0:
+            return
+        space: float = (end_deg - start_deg) % 360 or 360
+        if space == 360:
+            self.draw_circle(center_x, center_y, radius, color)
+            return
+        sx: float = cos(radians(start_deg))
+        sy: float = sin(radians(start_deg))
+        ex: float = cos(radians(end_deg))
+        ey: float = sin(radians(end_deg))
+        for dy in range(-radius + 4, radius + 1, 4):
+            half: int = isqrt(radius ** 2 - dy ** 2)
+            up: int = -dy
+            first = self.__clip_range(sy, sx * up, -half, half)
+            if space <= 180:
+                both = (
+                    self.__clip_range(-ey, -ex * up, -half, half)
+                    if first is not None else None
+                )
+                self.__fill_run(center_x, center_y + dy, both, color)
+            else:
+                second = self.__clip_range(-ey, -ex * up, -half, half)
+                self.__fil_run(center_x, center_y + dy, first, color)
+                self.__fil_run(center_x, center_y + dy, second, color)
 
     def draw_rectangle(
         self,

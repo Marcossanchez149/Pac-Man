@@ -54,7 +54,8 @@ class FlatCanvas:
         center_x: int,
         center_y: int,
         radius: int,
-        color: tuple[int, int, int, int]
+        color: tuple[int, int, int, int],
+        long: int = 4
     ) -> None:
         """
         Draws a filled circle into the canvas buffer using the midpoint
@@ -74,7 +75,7 @@ class FlatCanvas:
                 center_x - half_width,
                 center_y + dy,
                 half_width * 2 + 1,
-                4,
+                long,
                 color
             )
 
@@ -83,7 +84,7 @@ class FlatCanvas:
         ey: float,
         ex: float,
         low: int,
-        high: int
+        high: int,
     ) -> tuple[int, int] | None:
         num: float = 1e-9
         if abs(ey) < num:
@@ -100,11 +101,12 @@ class FlatCanvas:
             center_x: int,
             y: int,
             run: tuple[int, int] | None,
-            color: tuple[int, int, int, int]
+            color: tuple[int, int, int, int],
+            long: int = 4
     ) -> None:
         if run is not None:
             self.draw_rectangle(
-                center_x + run[0], y, run[1] - run[0] + 1, 4, color
+                center_x + run[0], y, run[1] - run[0] + 1, long, color
             )
 
     def draw_sect(
@@ -114,19 +116,20 @@ class FlatCanvas:
             radius: int,
             start_deg: float,
             end_deg: float,
-            color: tuple[int, int, int, int]
+            color: tuple[int, int, int, int],
+            long: int = 4
     ) -> None:
         if radius <= 0:
             return
         space: float = (end_deg - start_deg) % 360 or 360
         if space == 360:
-            self.draw_circle(center_x, center_y, radius, color)
+            self.draw_circle(center_x, center_y, radius, color, long)
             return
         sx: float = cos(radians(start_deg))
         sy: float = sin(radians(start_deg))
         ex: float = cos(radians(end_deg))
         ey: float = sin(radians(end_deg))
-        for dy in range(-radius + 4, radius + 1, 4):
+        for dy in range(-radius + long, radius + 1, long):
             half: int = isqrt(radius ** 2 - dy ** 2)
             up: int = -dy
             first = self.__clip_range(sy, sx * up, -half, half)
@@ -138,8 +141,8 @@ class FlatCanvas:
                 self.__fill_run(center_x, center_y + dy, both, color)
             else:
                 second = self.__clip_range(-ey, -ex * up, -half, half)
-                self.__fil_run(center_x, center_y + dy, first, color)
-                self.__fil_run(center_x, center_y + dy, second, color)
+                self.__fill_run(center_x, center_y + dy, first, color)
+                self.__fill_run(center_x, center_y + dy, second, color)
 
     def draw_rectangle(
         self,

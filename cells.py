@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
+from time import sleep
+from typing import Any
 from mazegenerator import MazeGenerator
-from mlx_py import FlatCanvas
+from mlx_py import FlatCanvas, MlxPy
 
-CELL_SIZE = 20
+CELL_SIZE = 80
+WALL_THICKNESS = 8
 
 
 class Cell:
@@ -31,46 +34,6 @@ class Cell:
         if self.est and self.west and self.nort and self.sur:
             self.acces = False
 
-    def draw_cels(
-            self,
-            canvas: FlatCanvas,
-            color: tuple[int, int, int, int]
-    ) -> None:
-        origin_x = self.x * CELL_SIZE
-        origin_y = self.y * CELL_SIZE
-        if self.nort:
-            canvas.draw_rectangle(
-                origin_x,
-                origin_y,
-                self.CELL_SIZE,
-                self.WALL_THICKNESS,
-                color
-            )
-        if self.west:
-            canvas.draw_rectangle(
-                origin_x,
-                origin_y,
-                self.WALL_THICKNESS,
-                self.CELL_SIZE,
-                color
-            )
-        if self.south:
-            canvas.draw_rectangle(
-                origin_x,
-                origin_y + self.CELL_SIZE - self.WALL_THICKNESS,
-                self.CELL_SIZE,
-                self.WALL_THICKNESS,
-                color
-            )
-        if self.east:
-            canvas.draw_rectangle(
-                origin_x + self.CELL_SIZE - self.WALL_THICKNESS,
-                origin_y,
-                self.WALL_THICKNESS,
-                self.CELL_SIZE,
-                color
-            )
-
 
 class Maze():
 
@@ -84,6 +47,89 @@ class Maze():
                 aux.append(Cell(cell, x,  y))
             self.cells.append(aux)
 
+    def draw_cels(
+        self,
+        canvas: FlatCanvas,
+        color: tuple[int, int, int, int]
+    ) -> None:
+        for row in self.cells:
+            for cell in row:
+                origin_x = cell.x * CELL_SIZE
+                origin_y = cell.y * CELL_SIZE
+                if cell.nort:
+                    canvas.draw_rectangle(
+                        origin_x,
+                        origin_y,
+                        CELL_SIZE,
+                        WALL_THICKNESS,
+                        color
+                    )
+                if cell.west:
+                    canvas.draw_rectangle(
+                        origin_x,
+                        origin_y,
+                        WALL_THICKNESS,
+                        CELL_SIZE,
+                        color
+                    )
+                if cell.sur:
+                    canvas.draw_rectangle(
+                        origin_x,
+                        origin_y + CELL_SIZE - WALL_THICKNESS,
+                        CELL_SIZE,
+                        WALL_THICKNESS,
+                        color
+                    )
+                if cell.est:
+                    canvas.draw_rectangle(
+                        origin_x + CELL_SIZE - WALL_THICKNESS,
+                        origin_y,
+                        WALL_THICKNESS,
+                        CELL_SIZE,
+                        color
+                    )
+                if cell.west and cell.sur:
+                    canvas.draw_sect(
+                        origin_x,
+                        origin_y + CELL_SIZE - WALL_THICKNESS,
+                        WALL_THICKNESS,
+                        180,
+                        -90,
+                        color,
+                        1
+                    )
+                if cell.west and cell.nort:
+                    canvas.draw_sect(
+                        origin_x,
+                        origin_y + CELL_SIZE - WALL_THICKNESS,
+                        WALL_THICKNESS,
+                        90,
+                        180,
+                        color,
+                        1
+                    )
+
+                if cell.est and cell.sur:
+                    canvas.draw_sect(
+                        origin_x + CELL_SIZE - WALL_THICKNESS,
+                        origin_y + CELL_SIZE - WALL_THICKNESS,
+                        WALL_THICKNESS,
+                        -90,
+                        0,
+                        color,
+                        1
+                    )
+                if cell.est and cell.nort:
+                    canvas.draw_sect(
+                        origin_x + CELL_SIZE - WALL_THICKNESS,
+                        origin_y + CELL_SIZE - WALL_THICKNESS,
+                        WALL_THICKNESS,
+                        0,
+                        90,
+                        color,
+                        1
+                    )
+
 
 hola = MazeGenerator(perfect=True, seed=42)
 hola2 = []
@@ -94,6 +140,10 @@ for v in hola.maze:
         lis.append(adios[n])
     hola2.append(lis)
 maz = Maze(hola.maze)
-print(*[["T" if x.nort else "F" for x in row] for row in maz.cells], sep="\n")
-print("\n\n")
-print(*hola2, sep="\n")
+male = MlxPy()
+male.new_window("Pruebas", len(hola.maze[0]) * CELL_SIZE, len(hola.maze) * CELL_SIZE, 0, 0)
+canva: FlatCanvas = male.flat_canvas
+maz.draw_cels(canva, (255, 255, 255, 255))
+male.load_window(Any, Any)
+sleep(5)
+male.mlx_clear_window()

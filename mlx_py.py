@@ -324,7 +324,8 @@ class MlxPy:
                 menu. Defaults to 0.
         """
         self.mlx_put_image_to_window(initial_point, menu_w)
-        self.mlx_expose_hook(menu)
+        if menu is not None:
+            self.mlx_expose_hook(menu)
         self.mlx_do_sync()
         self.mlx_key_hook(callback)
         self.mlx_loop()

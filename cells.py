@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-from time import sleep
-from typing import Any
-from mazegenerator import MazeGenerator
-from mlx_py import FlatCanvas, MlxPy
-from butons import Buttons as but
-from mlx import Mlx
+from mlx_py import FlatCanvas, MlxPy    
 
 CELL_SIZE = 80
 WALL_THICKNESS = 8
@@ -116,37 +111,3 @@ class Maze():
         x, y, start, end = data
         canvas.draw_sect(origin_x + x, origin_y + y, t - 2, start, end, color,
                          1)
-
-
-def __key_how(key: int, mlx_param: Mlx) -> None:
-    """
-    Processes key release hooks caught from the window manager backend,
-    driving color palette adjustments, validation reloads, and animation
-    rendering loops.
-
-    Args:
-        key (int): The integer value mapping to the keycode pressed.
-        mlx_param (Mlx): Root environment reference parameters.
-    """
-    if key == but.BUTTON_SCAPE.value:
-        male.close_window()
-        mlx_param.mlx_loop_exit(
-            mlx_param.mlx_ptr
-        )
-
-
-hola = MazeGenerator(perfect=True, seed=42)
-hola2 = []
-adios = "0123456789ABCDEF"
-for v in hola.maze:
-    lis = []
-    for n in v:
-        lis.append(adios[n])
-    hola2.append(lis)
-maz = Maze(hola.maze)
-male = MlxPy()
-male.new_window(
-    "Pruebas", len(hola.maze[0]) * CELL_SIZE, len(hola.maze) * CELL_SIZE, 0, 0)
-canva: FlatCanvas = male.flat_canvas
-maz.draw_cels(canva, (255, 255, 255, 255))
-male.load_window(__key_how, Any)

@@ -69,7 +69,7 @@ class FlatCanvas:
             color (tuple[int, int, int, int]): The structural color defined
                 as an RGBA tuple.
         """
-        for dy in range(-radius + long, radius + 1, long):
+        for dy in range(-radius, radius + 1, long):
             half_width: int = isqrt(radius ** 2 - dy ** 2)
             self.draw_rectangle(
                 center_x - half_width,
@@ -91,7 +91,7 @@ class FlatCanvas:
             return (low, high) if ex >= -num else None
         limit: float = ex / ey
         if ey > 0:
-            high = min(high, floor(limit - num))
+            high = min(high, floor(limit + num))
         else:
             low = max(low, ceil(limit - num))
         return (low, high) if low <= high else None
@@ -129,13 +129,13 @@ class FlatCanvas:
         sy: float = sin(radians(start_deg))
         ex: float = cos(radians(end_deg))
         ey: float = sin(radians(end_deg))
-        for dy in range(-radius + long, radius + 1, long):
+        for dy in range(-radius, radius + 1, long):
             half: int = isqrt(radius ** 2 - dy ** 2)
             up: int = -dy
             first = self.__clip_range(sy, sx * up, -half, half)
             if space <= 180:
                 both = (
-                    self.__clip_range(-ey, -ex * up, -half, half)
+                    self.__clip_range(-ey, -ex * up, *first)
                     if first is not None else None
                 )
                 self.__fill_run(center_x, center_y + dy, both, color, long)

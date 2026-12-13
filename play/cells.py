@@ -1,9 +1,17 @@
 #!/usr/bin/env python3
-from mlx_py import FlatCanvas, MlxPy    
+from mlx_py import FlatCanvas, MlxPy
 
-CELL_SIZE = 80
-WALL_THICKNESS = 8
+CELL_SIZE = 60
+WALL_THICKNESS = 6
 male: MlxPy = None
+
+
+class Coin:
+    def __init__(self, cell: tuple[int, int]):
+        half = CELL_SIZE // 2
+        self.pos_x = cell[0] * CELL_SIZE + half
+        self.pos_y = cell[1] * CELL_SIZE + half
+        self.special = False
 
 
 class Cell:
@@ -31,6 +39,10 @@ class Cell:
             self.nort = True
         if self.est and self.west and self.nort and self.sur:
             self.acces = False
+        if self.acces:
+            self.coin = Coin((self.x, self.y))
+        else:
+            self.coin = None
 
 
 class Maze():
@@ -42,7 +54,12 @@ class Maze():
         for y, row in enumerate(cels):
             aux: list[Cell] = []
             for x, cell in enumerate(row):
-                aux.append(Cell(cell, x,  y))
+                cel = Cell(cell, x,  y)
+                if (x == 0 or y == 0 or
+                   x == (len(row) - 1) or
+                   y == (len(cels) - 1)):
+                    cel.coin.special = True
+                aux.append(cel)
             self.cells.append(aux)
 
     def draw_cels(
@@ -65,7 +82,8 @@ class Maze():
                              ("est", "sur"), ("est", "nort")):
                     if walls[a] and walls[b]:
                         self.__draw_corner(canvas, color, ox, oy, a, b)
-
+                # if cell.coin is not None:
+                    # cell.coin.draw(canvas, (205, 205, 0, 255))
     def __drag_wall(
             self,
             canvas: FlatCanvas,
@@ -86,7 +104,7 @@ class Maze():
                           CELL_SIZE)
         else:
             return
-        canvas.draw_rectangle(origin_x + x, origin_y + y, w, h, color)
+        canvas.draw_rectangle(origin_x + x, origin_y + y, w, h, (color))
 
     def __draw_corner(
             self,
@@ -109,5 +127,5 @@ class Maze():
         if data is None:
             return
         x, y, start, end = data
-        canvas.draw_sect(origin_x + x, origin_y + y, t - 2, start, end, color,
+        canvas.draw_sect(origin_x + x, origin_y + y, t, start, end, color,
                          1)

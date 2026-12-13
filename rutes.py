@@ -1,5 +1,5 @@
 
-from cells import Cell
+from play.cells import Cell
 
 
 class Rutes():

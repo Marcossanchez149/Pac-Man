@@ -84,6 +84,7 @@ class Maze():
                         self.__draw_corner(canvas, color, ox, oy, a, b)
                 # if cell.coin is not None:
                     # cell.coin.draw(canvas, (205, 205, 0, 255))
+
     def __drag_wall(
             self,
             canvas: FlatCanvas,

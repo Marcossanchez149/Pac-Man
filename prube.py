@@ -1,9 +1,9 @@
 from mazegenerator import MazeGenerator
-from clases.visual.butons import Buttons as but
+from src.clases.visual.butons import Buttons as but
 from mlx import Mlx
 from mlx_py import FlatCanvas, MlxPy
-from clases.visual.cells import Maze, CELL_SIZE, Cell
-from clases.entity.player import Player
+from src.clases.visual.cells import Maze, CELL_SIZE, Cell
+from src.clases.entity.player import Player
 from functools import partial
 
 hola = MazeGenerator(perfect=False, seed=42)

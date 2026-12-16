@@ -1,5 +1,5 @@
 from abc import ABC
-from clases.visual.cells import Cell
+from src.clases.visual.cells import Cell
 
 
 class Entity(ABC):

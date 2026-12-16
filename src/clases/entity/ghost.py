@@ -1,7 +1,7 @@
 from abc import ABC
 from typing import Callable
-from cells import Cell
-from clases.entity import Entity
+from clases.visual.cells import Cell
+from clases.entity.entity import Entity
 from rutes import Rutes
 
 

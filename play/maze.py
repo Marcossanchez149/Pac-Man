@@ -1,48 +1,10 @@
 #!/usr/bin/env python3
 from mlx_py import FlatCanvas, MlxPy
+from play.cell import Cell
 
 CELL_SIZE = 60
 WALL_THICKNESS = 6
 male: MlxPy = None
-
-
-class Coin:
-    def __init__(self, cell: tuple[int, int]):
-        half = CELL_SIZE // 2
-        self.pos_x = cell[0] * CELL_SIZE + half
-        self.pos_y = cell[1] * CELL_SIZE + half
-        self.special = False
-
-
-class Cell:
-
-    acces: bool = True
-    west: bool = False
-    sur: bool = False
-    nort: bool = False
-    est: bool = False
-
-    def __init__(self, value: int, post_x: int, post_y: int):
-        self.x = post_x
-        self.y = post_y
-        if value - 8 >= 0:
-            value -= 8
-            self.west = True
-        if value - 4 >= 0:
-            value -= 4
-            self.sur = True
-        if value - 2 >= 0:
-            value -= 2
-            self.est = True
-        if value - 1 >= 0:
-            value -= 1
-            self.nort = True
-        if self.est and self.west and self.nort and self.sur:
-            self.acces = False
-        if self.acces:
-            self.coin = Coin((self.x, self.y))
-        else:
-            self.coin = None
 
 
 class Maze():
@@ -84,6 +46,7 @@ class Maze():
                         self.__draw_corner(canvas, color, ox, oy, a, b)
                 # if cell.coin is not None:
                     # cell.coin.draw(canvas, (205, 205, 0, 255))
+
     def __drag_wall(
             self,
             canvas: FlatCanvas,

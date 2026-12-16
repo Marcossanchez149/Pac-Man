@@ -2,11 +2,11 @@ from mazegenerator import MazeGenerator
 from play.butons import Buttons as but
 from mlx import Mlx
 from mlx_py import FlatCanvas, MlxPy
-from play.cells import Maze, CELL_SIZE, Cell
+from play.maze import Maze, CELL_SIZE, Cell
 from play.entitys.player import Player
 from functools import partial
 
-hola = MazeGenerator(perfect=False, seed=42)
+hola = MazeGenerator(perfect=False)
 player: Player = None
 male: MlxPy = None
 canva = None
@@ -26,15 +26,14 @@ def loop(player: Player, canva: FlatCanvas, male: MlxPy, maze: Maze,
         male.close_window()
         mlx_param.mlx_loop_exit(mlx_param.mlx_ptr)
         return
-    if is_center((player.pos_x, player.pos_y), player.ubication):
-        if but.BUTTON_UP.value in male.pressed_keys:
-            player.move_up()
-        elif but.BUTTON_DOWN.value in male.pressed_keys:
-            player.move_down()
-        elif but.BUTTON_LEFT.value in male.pressed_keys:
-            player.move_left()
-        elif but.BUTTON_RIGHT.value in male.pressed_keys:
-            player.move_right()
+    if but.BUTTON_UP.value in male.pressed_keys:
+        player.move_up()
+    elif but.BUTTON_DOWN.value in male.pressed_keys:
+        player.move_down()
+    elif but.BUTTON_LEFT.value in male.pressed_keys:
+        player.move_left()
+    elif but.BUTTON_RIGHT.value in male.pressed_keys:
+        player.move_right()
     drawer(player, canva, male, maze)
 
 
@@ -50,6 +49,7 @@ def drawer(player: Player, canva: FlatCanvas, male: MlxPy, maze: Maze) -> None:
     male.mlx_put_image_to_window(0)
 
 
+print(*hola.maze, sep="\n")
 maz = Maze(hola.maze)
 male: MlxPy = MlxPy()
 male.new_window(
@@ -61,8 +61,8 @@ player = Player(
     directions_u_d=0,
     directions_l_r=0,
     cels_size=CELL_SIZE,
-    maze=maz.cells,
-    speed=1
+    maze=maz,
+    speed=3
 )
 # player.alaiv = False
 holas = partial(loop, player, canva, male, maz)

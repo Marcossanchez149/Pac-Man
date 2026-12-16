@@ -1,6 +1,6 @@
 from abc import ABC
 from typing import Callable
-from play.cells import Cell
+from play.maze import Cell
 from play.entitys.entity import Entity
 from rutes import Rutes
 

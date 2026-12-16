@@ -1,5 +1,5 @@
 from abc import ABC
-from play.cells import Cell
+from play.maze import Cell, Maze
 
 
 class Entity(ABC):
@@ -21,7 +21,7 @@ class Entity(ABC):
             directions_l_r: int,
             cels_size: int,
             speed: int,
-            maze: list[list[Cell]]
+            maze: Maze
             ) -> None:
         self.cels_size = cels_size
         half = cels_size // 2
@@ -51,8 +51,8 @@ class Entity(ABC):
 
     def _neighbor(self, cell: Cell, dx: int, dy: int) -> Cell | None:
         y, x = cell.y + dy, cell.x + dx
-        if 0 <= y < len(self.maze) and 0 <= x < len(self.maze[y]):
-            return self.maze[y][x]
+        if 0 <= y < len(self.maze.cells) and 0 <= x < len(self.maze.cells[y]):
+            return self.maze.cells[y][x]
         return None
 
     def move(self) -> None:

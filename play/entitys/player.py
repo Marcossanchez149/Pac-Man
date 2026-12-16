@@ -1,7 +1,8 @@
-from play.cells import Cell
+from play.cell import Cell
 from time import monotonic
 from play.entitys.entity import Entity
 from mlx_py import FlatCanvas
+from play.maze import Maze
 
 
 class Player(Entity):
@@ -21,7 +22,7 @@ class Player(Entity):
             directions_l_r: int,
             cels_size: int,
             speed: int,
-            maze: list[list[Cell]]
+            maze: Maze
             ) -> None:
         self.left: bool = False
         self.right: bool = False
@@ -30,6 +31,7 @@ class Player(Entity):
         self.directions_u_d = 0
         self.down: bool = False
         self.last_tick: float = monotonic()
+        self.size = cels_size
         half = cels_size // 2
         self.radius: int = half - int(cels_size * 0.2)
         self.alaiv = True
@@ -91,7 +93,15 @@ class Player(Entity):
             if not (self.directions_l_r == 0 and self.directions_u_d == 0):
                 self.next_spot = super()._neighbor(
                     self.ubication, self.directions_l_r, self.directions_u_d)
-                super().move()
+            if self.verif_wall_hit_box():
+                self.pos_x += self.directions_l_r * self.speed
+                self.pos_y += self.directions_u_d * self.speed
+                self.ubication = self.maze.cells[
+                    self.pos_y // self.size][self.pos_x // self.size]
+                self.touch_coin()
+            else:
+                self.directions_l_r = 0
+                self.directions_u_d = 0
 
     def draw(self, canvas: FlatCanvas,
              color: tuple[int, int, int, int],
@@ -113,6 +123,13 @@ class Player(Entity):
                 start_deg=self.get_start_deg(),
                 end_deg=self.get_end_deg()
             )
+        # canvas.draw_rectangle(
+        #     self.ubication.x * self.size,
+        #     self.ubication.y * self.size,
+        #     self.size,
+        #     self.size,
+        #     (255, 0, 255, 255)
+        # )
         if self.alaiv:
             if (not (self.directions_l_r == 0 and self.directions_u_d == 0) and
                self.verif_wall()):
@@ -158,3 +175,18 @@ class Player(Entity):
         else:
             wall = False
         return not wall
+
+    def verif_wall_hit_box(self) -> bool:
+        y = self.pos_y + self.directions_u_d * self.speed
+        x = self.pos_x + self.directions_l_r * self.speed
+        if x < 0 or y < 0:
+            return False
+        if (x > (len(self.maze.cells[0]) * self.size - 1) or
+           y > (len(self.maze.cells) * self.size - 1)):
+            return False
+        cell = self.maze.cells[y // self.size][x // self.size]
+        # lis = self.maze.find_neighbor(cell)
+        return True
+
+    def touch_coin(self) -> None:
+        print("a")

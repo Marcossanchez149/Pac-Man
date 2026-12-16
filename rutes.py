@@ -1,5 +1,5 @@
 
-from play.cells import Cell
+from play.maze import Cell
 
 
 class Rutes():

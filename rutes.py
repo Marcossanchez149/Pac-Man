@@ -1,4 +1,3 @@
-
 from clases.visual.cells import Cell
 
 

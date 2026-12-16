@@ -1,0 +1,24 @@
+{
+	# Pac-Man default configuration file
+    "highscore_filename": "highscores.json",
+    "lives": 3,
+    "pacgum": 42,
+    "points_per_pacgum": 10,
+    "points_per_super_pacgum": 50,
+    "points_per_ghost": 200,
+    "seed": 42,
+    "level_max_time": 90,
+    // Minimum 10 levels required by game specifications
+    "levels": [
+        {"width": 19, "height": 19},
+        {"width": 21, "height": 21},
+        {"width": 21, "height": 21},
+        {"width": 23, "height": 23},
+        {"width": 23, "height": 23},
+        {"width": 25, "height": 25},
+        {"width": 25, "height": 25},
+        {"width": 27, "height": 27},
+        {"width": 27, "height": 27},
+        {"width": 29, "height": 29}
+    ]
+}

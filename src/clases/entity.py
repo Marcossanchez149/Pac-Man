@@ -1,5 +1,5 @@
 from abc import ABC
-from play.cells import Cell
+from cells import Cell
 
 
 class Entity(ABC):

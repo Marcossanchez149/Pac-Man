@@ -1,6 +1,6 @@
-from play.cells import Cell
+from cells import Cell
 from time import monotonic
-from play.entitys.entity import Entity
+from clases.entity import Entity
 from mlx_py import FlatCanvas
 
 

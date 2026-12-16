@@ -1,9 +1,9 @@
 from mazegenerator import MazeGenerator
-from play.butons import Buttons as but
+from butons import Buttons as but
 from mlx import Mlx
 from mlx_py import FlatCanvas, MlxPy
-from play.cells import Maze, CELL_SIZE, Cell
-from play.entitys.player import Player
+from cells import Maze, CELL_SIZE, Cell
+from clases.player import Player
 from functools import partial
 
 hola = MazeGenerator(perfect=False, seed=42)

@@ -2,7 +2,7 @@ from src.clases.visual.cells import Cell
 from time import monotonic
 from src.clases.entity.entity import Entity
 from mlx_py import FlatCanvas
-from play.maze import Maze
+from src.clases.entity.maze import Maze
 
 
 class Player(Entity):

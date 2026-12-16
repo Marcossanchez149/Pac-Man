@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 from mlx_py import FlatCanvas, MlxPy
-from play.cell import Cell
+from src.clases.visual.cell import Cell
 
 CELL_SIZE = 60
 WALL_THICKNESS = 6

@@ -1,4 +1,4 @@
-from play.coin import Coin
+from .coin import Coin
 
 
 class Cell:

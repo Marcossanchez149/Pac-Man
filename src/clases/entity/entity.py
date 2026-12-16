@@ -1,5 +1,6 @@
 from abc import ABC
 from src.clases.visual.cells import Cell
+from .maze import Maze
 
 
 class Entity(ABC):

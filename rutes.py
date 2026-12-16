@@ -1,4 +1,4 @@
-from clases.visual.cells import Cell
+from src.clases.visual.cells import Cell
 
 
 class Rutes():

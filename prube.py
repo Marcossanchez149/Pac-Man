@@ -4,6 +4,7 @@ from mlx import Mlx
 from mlx_py import FlatCanvas, MlxPy
 from src.clases.visual.cells import Maze, CELL_SIZE, Cell
 from src.clases.entity.player import Player
+from src.clases.entity.ghost import Ghost
 from functools import partial
 
 hola = MazeGenerator(perfect=False)
@@ -46,6 +47,7 @@ def drawer(player: Player, canva: FlatCanvas, male: MlxPy, maze: Maze) -> None:
     maze.draw_cels(canva, (255, 255, 255, 255))
     player.move()
     player.draw(canva, (0, 255, 255, 255), (0, 0, 0, 255))
+    ghost.draw(canva, (0, 255, 255, 255), (0, 0, 0, 255))
     male.mlx_put_image_to_window(0)
 
 
@@ -64,6 +66,15 @@ player = Player(
     maze=maz,
     speed=3
 )
+ghost = Ghost(
+    ubication=maz.cells[2][3],
+    next_spot=None,
+    directions_u_d=0,
+    directions_l_r=0,
+    cels_size=CELL_SIZE,
+    color="Red",
+    maze=maz,
+    speed=3)
 # player.alaiv = False
 holas = partial(loop, player, canva, male, maz)
 male.load_window_3d(holas)

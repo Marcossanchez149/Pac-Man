@@ -8,10 +8,12 @@ class Cell:
     sur: bool = False
     nort: bool = False
     est: bool = False
+    special: bool = False
 
-    def __init__(self, value: int, post_x: int, post_y: int):
+    def __init__(self, value: int, post_x: int, post_y: int, special: bool):
         self.x = post_x
         self.y = post_y
+        self.special = special
         if value - 8 >= 0:
             value -= 8
             self.west = True
@@ -27,7 +29,7 @@ class Cell:
         if self.est and self.west and self.nort and self.sur:
             self.acces = False
         if self.acces:
-            self.coin = Coin((self.x, self.y))
+            self.coin = Coin((self.x, self.y), self.special)
         else:
             self.coin = None
 

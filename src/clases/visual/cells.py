@@ -15,8 +15,13 @@ class Maze():
         self.cells = []
         for y, row in enumerate(cels):
             aux: list[Cell] = []
+            special = False
             for x, cell in enumerate(row):
-                cel = Cell(cell, x,  y)
+                special = (
+                    x in (0, len(row) - 1)
+                    and y in (0, len(cels) - 1)
+                )
+                cel = Cell(cell, x,  y, special)
                 if (x == 0 or y == 0 or
                    x == (len(row) - 1) or
                    y == (len(cels) - 1)):
@@ -44,8 +49,8 @@ class Maze():
                              ("est", "sur"), ("est", "nort")):
                     if walls[a] and walls[b]:
                         self.__draw_corner(canvas, color, ox, oy, a, b)
-                # if cell.coin is not None:
-                    # cell.coin.draw(canvas, (205, 205, 0, 255))
+                if cell.coin is not None:
+                    cell.coin.draw(canvas, (0, 150, 150, 255))
 
     def __drag_wall(
             self,

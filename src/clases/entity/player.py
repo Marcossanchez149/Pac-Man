@@ -7,7 +7,7 @@ from src.clases.entity.maze import Maze
 
 class Player(Entity):
 
-    MOUTH_SPEED = 90
+    MOUTH_SPEED = 180
     MAX_MOUTH = 45
 
     grade: int = 0

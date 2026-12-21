@@ -1,3 +1,4 @@
+from ..visual.hit_box import Hitbox
 from src.clases.visual.cells import Cell
 from time import monotonic
 from src.clases.entity.entity import Entity
@@ -44,6 +45,11 @@ class Player(Entity):
             speed=speed,
             maze=maze
         )
+        self.create_hit_box()
+
+    def create_hit_box(self) -> None:
+        self.hit_box = Hitbox(
+            self.pos_x, self.pos_y, self.radius, tipe="circle")
 
     def stay_alive(self) -> None:
         self.grade = 0
@@ -101,7 +107,7 @@ class Player(Entity):
                 self.pos_y += y * self.directions_u_d
                 self.ubication = self.maze.cells[
                     self.pos_y // self.size][self.pos_x // self.size]
-                self.touch_coin()
+                self.create_hit_box()
             else:
                 self.directions_l_r = 0
                 self.directions_u_d = 0
@@ -189,6 +195,3 @@ class Player(Entity):
         else:
             wall = True
         return wall
-
-    def touch_coin(self) -> None:
-        print("a")

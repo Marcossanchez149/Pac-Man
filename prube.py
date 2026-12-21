@@ -37,14 +37,22 @@ def loop(player: Player, canva: FlatCanvas, male: MlxPy, maze: Maze,
     drawer(player, canva, male, maze)
 
 
+def eat_coin(player: Player) -> None:
+    coin = player.ubication.coin
+    if not coin.touch:
+        if coin.hit_box.verif_touch(player.hit_box):
+            coin.touch = True
+
+
 def drawer(player: Player, canva: FlatCanvas, male: MlxPy, maze: Maze) -> None:
     """
     Draws the player on the canvas with specified colors.
     """
     canva.fill_all(len(hola.maze[0]) * CELL_SIZE, len(hola.maze) * CELL_SIZE,
                    (0, 0, 0, 255))
-    maze.draw_cels(canva, (255, 255, 255, 255))
     player.move()
+    eat_coin(player)
+    maze.draw_cels(canva, (255, 255, 255, 255))
     player.draw(canva, (0, 255, 255, 255), (0, 0, 0, 255))
     male.mlx_put_image_to_window(0)
 

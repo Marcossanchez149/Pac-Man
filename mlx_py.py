@@ -269,6 +269,10 @@ class MlxPy:
             self.mlx.mlx_destroy_window(self.mlx_ptr, self.window)
             self.window = None
 
+    def __on_close(self, param: Any) -> None:
+        """Stops the event loop when the window's X button is clicked."""
+        self.mlx_loop_exit()
+
     def new_window(
         self,
         title: str,
@@ -299,6 +303,7 @@ class MlxPy:
         )
         self.image = self.mlx_new_image(width, height)
         self.flat_canvas = self.mlx_get_data_addr()
+        self.mlx.mlx_hook(self.window, 33, 0, self.__on_close, None)
 
     def load_window(
         self,

@@ -192,18 +192,3 @@ class Player(Entity):
         else:
             wall = True
         return wall
-
-    @staticmethod
-    def create_player(maz: Maze, cell_size: int) -> "Player":
-        found: Cell | None = None
-        for n in maz.cells:
-            for i in n:
-                if i.palyer:
-                    found = i
-        if found is not None:
-            return Player(
-                ubication=found,
-                cels_size=cell_size,
-                maze=maz,
-            )
-        raise ValueError("not Found midel")

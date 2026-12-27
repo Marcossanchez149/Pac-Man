@@ -5,6 +5,7 @@ from src.clases.visual import Maze, CELL_SIZE, Cell
 from src.clases.visual import Buttons as but
 from src.clases.entity.player import Player
 from functools import partial
+from src.clases.builder import create_party
 
 hola = MazeGenerator(perfect=False)
 player: Player | None = None
@@ -48,7 +49,7 @@ def drawer(player: Player, canva: FlatCanvas, male: MlxPy, maze: Maze) -> None:
     """
     Draws the player on the canvas with specified colors.
     """
-    canva.fill_all(len(hola.maze[0]) * CELL_SIZE, len(hola.maze) * CELL_SIZE,
+    canva.fill_all(len(maze.cells[0]) * CELL_SIZE, len(maze.cells) * CELL_SIZE,
                    (0, 0, 0, 255))
     player.move()
     eat_coin(player)
@@ -58,16 +59,15 @@ def drawer(player: Player, canva: FlatCanvas, male: MlxPy, maze: Maze) -> None:
 
 
 def main() -> None:
-    maz = Maze(hola.maze)
-    male: MlxPy = MlxPy()
+    maz, player = create_party()
+    male = MlxPy()
     if male is not None:
         male.new_window(
             "Pruebas",
-            len(hola.maze[0]) * CELL_SIZE,
-            len(hola.maze) * CELL_SIZE,
+            len(maz.cells[0]) * CELL_SIZE,
+            len(maz.cells) * CELL_SIZE,
             0, 0)
         canva = male.flat_canvas
-        player = Player.create_player(maz, CELL_SIZE)
         # player.alaiv = False
         if player is not None:
             holas = partial(loop, player, canva, male, maz)

@@ -1,14 +1,12 @@
-from ..visual.hit_box import Hitbox
-from src.clases.visual.cells import Cell
+from ..visual import Hitbox, Maze, Cell
 from time import monotonic
-from src.clases.entity.entity import Entity
+from .entity import Entity
 from mlx_py import FlatCanvas
-from src.clases.entity.maze import Maze
 
 
 class Player(Entity):
 
-    MOUTH_SPEED = 180
+    MOUTH_SPEED = 60
     MAX_MOUTH = 45
 
     grade: int = 0
@@ -18,18 +16,16 @@ class Player(Entity):
     def __init__(
             self,
             ubication: Cell,
-            next_spot: Cell | None,
-            directions_u_d: int,
-            directions_l_r: int,
             cels_size: int,
-            speed: int,
-            maze: Maze
+            maze: Maze,
+            speed: int = 3,
+            next_spot: Cell | None = None,
+            directions_u_d: int = 0,
+            directions_l_r: int = 0,
             ) -> None:
         self.left: bool = False
         self.right: bool = False
         self.up: bool = False
-        self.directions_l_r = 0
-        self.directions_u_d = 0
         self.down: bool = False
         self.last_tick: float = monotonic()
         self.size = cels_size
@@ -149,9 +145,9 @@ class Player(Entity):
 
     def increment_progres(self) -> None:
         now = monotonic()
-        delta = (now - self.last_tick) * self.MOUTH_SPEED
+        delta = (now - self.last_tick) * self.MOUTH_SPEED * self.speed
         self.last_tick = now
-        self.progres += self.animation * delta / 5
+        self.progres += int(self.animation * delta / 5)
         if self.progres >= self.MAX_MOUTH:
             self.progres = self.MAX_MOUTH
             self.animation = -10
@@ -161,9 +157,10 @@ class Player(Entity):
 
     def increment_dead_progres(self) -> None:
         now = monotonic()
-        delta = (now - self.last_tick) * self.MOUTH_SPEED
+        delta = (now - self.last_tick) * self.MOUTH_SPEED * self.speed
         self.last_tick = now
-        self.progres = min(180, self.progres + abs(self.animation) * delta / 5)
+        self.progres = int(
+            min(180, self.progres + abs(self.animation) * delta / 5))
 
     def verif_wall(self) -> bool:
         if self.directions_l_r == -1:
@@ -195,3 +192,18 @@ class Player(Entity):
         else:
             wall = True
         return wall
+
+    @staticmethod
+    def create_player(maz: Maze, cell_size: int) -> "Player":
+        found: Cell | None = None
+        for n in maz.cells:
+            for i in n:
+                if i.palyer:
+                    found = i
+        if found is not None:
+            return Player(
+                ubication=found,
+                cels_size=cell_size,
+                maze=maz,
+            )
+        raise ValueError("not Found midel")

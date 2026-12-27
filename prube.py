@@ -1,14 +1,14 @@
 from mazegenerator import MazeGenerator
-from src.clases.visual.butons import Buttons as but
 from mlx import Mlx
 from mlx_py import FlatCanvas, MlxPy
-from src.clases.visual.cells import Maze, CELL_SIZE, Cell
+from src.clases.visual import Maze, CELL_SIZE, Cell
+from src.clases.visual import Buttons as but
 from src.clases.entity.player import Player
 from functools import partial
 
 hola = MazeGenerator(perfect=False)
-player: Player = None
-male: MlxPy = None
+player: Player | None = None
+male: MlxPy | None = None
 canva = None
 
 
@@ -39,9 +39,9 @@ def loop(player: Player, canva: FlatCanvas, male: MlxPy, maze: Maze,
 
 def eat_coin(player: Player) -> None:
     coin = player.ubication.coin
-    if not coin.touch:
+    if coin is not None and not coin._touch:
         if coin.hit_box.verif_touch(player.hit_box):
-            coin.touch = True
+            coin.action()
 
 
 def drawer(player: Player, canva: FlatCanvas, male: MlxPy, maze: Maze) -> None:
@@ -57,21 +57,22 @@ def drawer(player: Player, canva: FlatCanvas, male: MlxPy, maze: Maze) -> None:
     male.mlx_put_image_to_window(0)
 
 
-print(*hola.maze, sep="\n")
-maz = Maze(hola.maze)
-male: MlxPy = MlxPy()
-male.new_window(
-    "Pruebas", len(hola.maze[0]) * CELL_SIZE, len(hola.maze) * CELL_SIZE, 0, 0)
-canva = male.flat_canvas
-player = Player(
-    ubication=maz.cells[0][0],
-    next_spot=None,
-    directions_u_d=0,
-    directions_l_r=0,
-    cels_size=CELL_SIZE,
-    maze=maz,
-    speed=3
-)
-# player.alaiv = False
-holas = partial(loop, player, canva, male, maz)
-male.load_window_3d(holas)
+def main() -> None:
+    maz = Maze(hola.maze)
+    male: MlxPy = MlxPy()
+    if male is not None:
+        male.new_window(
+            "Pruebas",
+            len(hola.maze[0]) * CELL_SIZE,
+            len(hola.maze) * CELL_SIZE,
+            0, 0)
+        canva = male.flat_canvas
+        player = Player.create_player(maz, CELL_SIZE)
+        # player.alaiv = False
+        if player is not None:
+            holas = partial(loop, player, canva, male, maz)
+        male.load_window_3d(holas)
+
+
+if __name__ == "__main__":
+    main()

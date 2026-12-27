@@ -9,6 +9,8 @@ class Cell:
     nort: bool = False
     est: bool = False
     special: bool = False
+    palyer: bool = False
+    coin: Coin | None
 
     def __init__(self, value: int, post_x: int, post_y: int, special: bool):
         self.x = post_x
@@ -32,6 +34,3 @@ class Cell:
             self.coin = Coin((self.x, self.y), self.special)
         else:
             self.coin = None
-
-    def generate_hit_box(self) -> None:
-        pass

@@ -1,13 +1,13 @@
 from abc import ABC
-from src.clases.visual.cells import Cell
-from .maze import Maze
+from ..visual.cells import Cell
+from ..visual.cells import Maze
 
 
 class Entity(ABC):
     pos_x: int
     pos_y: int
     ubication: Cell
-    next_spot: Cell
+    next_spot: Cell | None
     spawn: Cell
     directions_u_d: int
     directions_l_r: int
@@ -17,7 +17,7 @@ class Entity(ABC):
     def __init__(
             self,
             ubication: Cell,
-            next_spot: Cell,
+            next_spot: Cell | None,
             directions_u_d: int,
             directions_l_r: int,
             cels_size: int,
